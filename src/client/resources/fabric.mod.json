@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "oxidationlens",
+  "version": "${version}",
+  "name": "Oxidation Lens",
+  "description": "Hold a key to see the oxidation stage of copper and other weathering blocks, whether they are waxed, and when they will age next.",
+  "authors": ["LTS_Server"],
+  "license": "MIT",
+  "icon": "assets/oxidationlens/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["org.lts.oxidationlens.OxidationLensClient"],
+    "modmenu": ["org.lts.oxidationlens.compat.OxidationLensModMenu"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-key-mapping-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-rendering-v1": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
