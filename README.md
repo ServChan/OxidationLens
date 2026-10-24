@@ -8,6 +8,8 @@
 
 Hold a key to see the oxidation stage of copper and other weathering blocks, whether they are waxed, and when they will age next.
 
+**Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
+
 ## Русский
 
 ### Что это
