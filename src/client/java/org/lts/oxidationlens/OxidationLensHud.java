@@ -7,28 +7,27 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 public final class OxidationLensHud {
-    private static final Identifier TOOLTIP_BACKGROUND = Identifier.withDefaultNamespace("tooltip/background");
-    private static final Identifier TOOLTIP_FRAME = Identifier.withDefaultNamespace("tooltip/frame");
+    private static final int PANEL = 0xF51A1A1F;
+    private static final int BORDER = 0xFF7A7A86;
+    private static final int PAD = 7;
     private static final int WHITE = 0xFFFFFFFF;
-    private static final int GRAY = 0xFFA0A0A0;
-    private static final int GOLD = 0xFFFFAA00;
-    private static final int YELLOW = 0xFFFFFF55;
+    private static final int GRAY = 0xFFB0B0BC;
+    private static final int GOLD = 0xFFF6C84F;
+    private static final int YELLOW = 0xFFE8B356;
     private static final int LABEL_BACK = 0xA0000000;
     private static final int TRACK = 0xFF3A3A3A;
     private static final int[] COPPER = {0xFFE77C56, 0xFFAD8267, 0xFF6EA680, 0xFF4FAE96};
     private static final int LINE = 10;
     private static final int SEGMENT_WIDTH = 14;
     private static final int SEGMENT_GAP = 2;
-    private static final int CROSSHAIR_GAP = 16;
 
     private OxidationLensHud() {
     }
@@ -107,34 +106,44 @@ public final class OxidationLensHud {
             }
         }
 
-        int width = font.width(title);
+        int naturalWidth = font.width(title);
         for (Line line : lines) {
-            int lineWidth = line == null ? barWidth(info) : font.width(line.text());
-            width = Math.max(width, lineWidth);
+            naturalWidth = Math.max(naturalWidth, line == null ? barWidth(info) : font.width(line.text()));
         }
-        boolean hasIcon = !iconOf(target).isEmpty();
-        int textOffset = hasIcon ? 20 : 0;
-        width += 10 + textOffset;
-        int height = 10 + LINE + 1 + lines.size() * LINE;
-
-        int screenWidth = graphics.guiWidth();
-        int screenHeight = graphics.guiHeight();
-        int x = screenWidth / 2 + CROSSHAIR_GAP;
-        if (x + width + 9 > screenWidth) {
-            x = Math.max(9, screenWidth / 2 - CROSSHAIR_GAP - width);
-        }
-        int y = Math.max(9, Math.min(screenHeight - height - 9, screenHeight / 2 - height / 2));
-
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TOOLTIP_BACKGROUND, x - 9, y - 9, width + 18, height + 18);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TOOLTIP_FRAME, x - 9, y - 9, width + 18, height + 18);
-        if (hasIcon) {
-            graphics.item(iconOf(target), x + 5, y + 5);
-        }
-        int textX = x + 5 + textOffset;
-        int lineY = y + 5;
-        graphics.text(font, title, textX, lineY, WHITE, true);
-        lineY += LINE + 1;
+        ItemStack item = iconOf(target);
+        int itemOffset = item.isEmpty() ? 0 : 21;
+        int width = LensPanelLayout.panelWidth(graphics.guiWidth(), naturalWidth + PAD * 2 + itemOffset);
+        int textWidth = width - PAD * 2 - itemOffset;
+        if (textWidth < 16) return;
+        List<FormattedCharSequence> titleLines = font.split(title, textWidth);
+        List<PanelLine> rendered = new ArrayList<>();
         for (Line line : lines) {
+            if (line == null) {
+                if (barWidth(info) <= textWidth) rendered.add(null);
+            } else {
+                for (FormattedCharSequence part : font.split(line.text(), textWidth)) {
+                    rendered.add(new PanelLine(part, line.color()));
+                }
+            }
+        }
+        int titleHeight = Math.max(item.isEmpty() ? LINE : 16, titleLines.size() * LINE) + 4;
+        int height = PAD * 2 + titleHeight + rendered.size() * LINE;
+        LensPanelLayout placement = LensPanelLayout.place(graphics.guiWidth(), graphics.guiHeight(), width, height);
+        if (placement == null) return;
+
+        int x = placement.x();
+        int y = placement.y();
+        graphics.fill(x, y, x + width, y + height, BORDER);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL);
+        if (!item.isEmpty()) graphics.item(item, x + PAD, y + PAD);
+        int textX = x + PAD + itemOffset;
+        int lineY = y + PAD;
+        for (FormattedCharSequence part : titleLines) {
+            graphics.text(font, part, textX, lineY, WHITE, true);
+            lineY += LINE;
+        }
+        lineY = y + PAD + titleHeight;
+        for (PanelLine line : rendered) {
             if (line == null) {
                 drawBar(graphics, info, textX, lineY + 2);
             } else {
@@ -246,6 +255,9 @@ public final class OxidationLensHud {
         }
         int index = Math.round(stage * (COPPER.length - 1) / (float) (count - 1));
         return COPPER[Math.max(0, Math.min(COPPER.length - 1, index))];
+    }
+
+    private record PanelLine(FormattedCharSequence text, int color) {
     }
 
     private record Line(Component text, int color) {

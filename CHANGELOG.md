@@ -1,8 +1,12 @@
 # Changelog
 
-Составлен по истории `git log`. / Compiled from the `git log` history.
-
 ## Русский
+
+### 1.0.1
+
+- Лупа с медным блоком в общей серии значков LTS. Новый README с иллюстрациями стадий и влияния соседних блоков.
+- Графитовая панель, перенос длинных строк и размещение в пределах окна. На узком экране широкая панель уходит над прицелом, если там хватает места.
+- Имя игрового JAR содержит версию Minecraft и загрузчик. Клавиша, настройки и расчет прогноза не изменились.
 
 ### 1.0.0 (2026-10-19)
 
@@ -10,6 +14,12 @@
 - Руководства на русском и английском (2026-10-24).
 
 ## English
+
+### 1.0.1
+
+- Copper inspector icon in the LTS family, with two illustrated explanations in the README.
+- Graphite overlay with wrapping and viewport-aware positioning. The wide panel moves above the crosshair when there is room on compact screens.
+- The game JAR name identifies Minecraft and loader. Bindings, settings and forecast behavior are unchanged.
 
 ### 1.0.0 (2026-10-19)
 
