@@ -1,41 +1,107 @@
+<p align="center"><img src="src/client/resources/assets/oxidationlens/icon.png" width="96" alt="Oxidation Lens icon"></p>
+
 # Oxidation Lens
 
-<img src="src/client/resources/assets/oxidationlens/icon.png" width="96" alt="Лупа над медным блоком">
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-brightgreen?style=flat-square&logo=minecraft)](README.md)
+[![Platform](https://img.shields.io/badge/Platform-Fabric-blue?style=flat-square&logo=fabric)](README.md)
+[![Java Target](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk)](README.md)
+[![Mod Version](https://img.shields.io/badge/Version-1.0.0-purple?style=flat-square)](README.md)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-Зажми **G** и посмотри на медь. Лупа покажет стадию окисления, воск и причину, по которой блок не стареет. На сервер ничего устанавливать не нужно.
+Hold a key to see the oxidation stage of copper and other weathering blocks, whether they are waxed, and when they will age next.
 
-**Minecraft 26.3 · Fabric · Java 25 · только клиент**
+**Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
 
-[Установка](#установка) · [Руководство на русском](docs/USER_GUIDE_RU.md) · [English guide](docs/USER_GUIDE_EN.md) · [Изменения](CHANGELOG.md)
+## Русский
 
-![Иллюстрация: четыре стадии окисления меди с номерами от 1 до 4](docs/media/01-copper-stages.png)
+### Что это
 
-## Что покажет лупа
+`Oxidation Lens` (mod id `oxidationlens`) — клиентский Fabric-мод для Minecraft 26.3. Пока зажата клавиша, рядом с прицелом показывается стадия окисления блока, на который вы смотрите: медь, ступени, плиты, двери, люки, решётки, лампы, цепи, сундуки, статуи голема и любой другой блок, который стареет так же (`ChangeOverTimeBlock`, в том числе из других модов).
 
-- **Блок под прицелом:** название и номер стадии, метка воска и подсказка по топору или сотам. Поддерживаются медные детали и блоки других модов с совместимым механизмом старения.
-- **Блоки вокруг:** метки `1/4`–`4/4`, плюс «В» у вощеных. По умолчанию метки видны только на открытых участках. Дальность взгляда можно увеличить до 64 блоков.
-- **Прогноз:** если в четырех блоках по манхэттенскому расстоянию есть менее окисленная медь того же типа старения, панель объяснит, отчего цель не стареет. Время ожидаемое, не таймер. В одиночной игре используется фактический `randomTickSpeed`; если сервер не сообщает значение, лупа считает по стандартному 3 и явно это отмечает.
+### Возможности
 
-![Иллюстрация правила: сосед на первой стадии блокирует старение цели на третьей](docs/media/02-neighbor-effect.png)
+- стадия словами и номером («Изъеденная (3 из 4)») и полоска из четырёх делений;
+- покрыт ли блок воском; для вощёной меди стадия берётся у её невощёной пары;
+- прогноз: игра проверяет медь в 4 блоках вокруг (по манхэттенскому расстоянию). Если рядом есть менее окисленная медь, блок не стареет, и панель так и пишет. Иначе показывается шанс за случайный тик и примерное время до следующей стадии; в одиночной игре берётся настоящий `randomTickSpeed`, на сервере считается обычное значение 3;
+- подсказка: топор снимает воск или одну стадию, соты покрывают воском;
+- метки «1/4»…«4/4» (с «В» у вощёных) на всех окисляемых блоках в радиусе, пока клавиша зажата; по умолчанию только на видимых блоках;
+- дальность взгляда до 64 блоков, дальше досягаемости руки;
+- без миксинов, ничего не отправляет на сервер.
 
-![В игре: лупа показывает стадию 3/4 и блокировку из-за более свежего соседа](docs/media/03-live-hud.png)
+### Управление
 
-*Кадр из отдельного тестового мира Minecraft 26.3: настоящее состояние панели. Обрезаны поля со служебным чатом и хотбаром.*
+| Действие | Клавиша по умолчанию | Переназначение |
+|---|---|---|
+| Показать окисление (удерживать) | `G` | Настройки → Управление → Лупа окисления |
 
-## Первые шаги
+В настройках режим клавиши можно сменить на «Переключать».
 
-1. Зажми **G** и наведи прицел на медный блок.
-2. Отпусти клавишу, чтобы закрыть лупу. В настройках Mod Menu можно включить режим переключателя и отключить метки или прогноз.
-3. Чтобы сменить клавишу, открой **Настройки → Управление → Лупа окисления**.
+### Настройки
 
-Данные мода остаются на клиенте. Настройки хранятся в `config/oxidationlens.json`, резервная копия имеет суффикс `.bak`.
+Экран настроек — через **Mod Menu**: режим клавиши, дальность взгляда, прогноз, подсказка об инструменте, метки на блоках вокруг (радиус, число меток, сквозь стены). Файл `config/oxidationlens.json` (атомарная запись, резервная копия `.bak`).
 
-## Установка
+### Установка
 
-Установи Minecraft **26.3**, Java **25**, Fabric Loader **0.19.3+** и Fabric API для **26.3**. **Mod Menu** нужен только для экрана настроек. Помести игровой JAR в папку `mods/` клиента, не сервера.
+1. **Fabric Loader** `0.19.3+` и **Fabric API** `0.161.0+26.3`.
+2. Скопируйте `oxidation-lens-1.0.0.jar` из `build/libs/` в папку `mods/`.
+3. **Mod Menu** — опционально, открывает экран настроек.
 
-Если на [странице выпусков](https://github.com/ServChan/OxidationLens/releases) нет нужного файла, собери из исходников: `./gradlew :build` или `.\gradlew.bat :build`. Для версии 1.0.1 игровой файл называется `build/libs/oxidation-lens-1.0.1-mc26.3-fabric.jar`. Файл `-sources.jar` устанавливать не нужно.
+**Требования:** Minecraft `26.3` · Java `25` · только клиент.
 
-**English:** Hold **G** while looking at copper. Oxidation Lens displays the oxidation stage, wax and the reason a block stopped aging. It runs client-side only. [Setup, controls and forecast details](docs/USER_GUIDE_EN.md).
+### Сборка
 
-[Иллюстрации, иконка и проверка](docs/MEDIA.md) · [MIT](LICENSE) · LTS_Server
+```powershell
+.\gradlew.bat clean build
+```
+
+Готовый JAR: `build/libs/oxidation-lens-1.0.0.jar`.
+
+---
+
+## English
+
+### What It Is
+
+`Oxidation Lens` (mod id `oxidationlens`) is a client-side Fabric mod for Minecraft 26.3. While a key is held, a panel next to the crosshair shows the oxidation stage of the block you look at: copper blocks, stairs, slabs, doors, trapdoors, grates, bulbs, chains, chests, golem statues and any other block that ages the same way (`ChangeOverTimeBlock`, modded ones included).
+
+### Features
+
+- the stage by name and number ("Weathered (3 of 4)") plus a four-segment bar;
+- whether the block is waxed; waxed copper reports the stage of its unwaxed pair;
+- forecast: the game checks copper within 4 blocks (Manhattan distance). If less oxidized copper is nearby, the block does not age, and the panel says so. Otherwise it shows the chance per random tick and the expected time to the next stage; singleplayer uses the real `randomTickSpeed`, servers assume the default 3;
+- a hint: an axe scrapes off wax or one stage, honeycomb waxes it;
+- "1/4"…"4/4" labels (with "W" on waxed blocks) on every oxidizing block in range while the key is held; only visible blocks by default;
+- look distance up to 64 blocks, beyond arm's reach;
+- no mixins, sends nothing to the server.
+
+### Controls
+
+| Action | Default key | Rebind |
+|---|---|---|
+| Show oxidation (hold) | `G` | Options → Controls → Oxidation Lens |
+
+The settings can switch the key to toggle mode.
+
+### Configuration
+
+The settings screen opens through **Mod Menu**: key mode, look distance, forecast, tool hint, labels on nearby blocks (radius, label count, through walls). `config/oxidationlens.json` (atomic write, `.bak` backup).
+
+### Installation
+
+1. **Fabric Loader** `0.19.3+` and **Fabric API** `0.161.0+26.3`.
+2. Copy `oxidation-lens-1.0.0.jar` from `build/libs/` into `mods/`.
+3. **Mod Menu** — optional, opens the settings screen.
+
+**Requirements:** Minecraft `26.3` · Java `25` · client-only.
+
+### Building
+
+```powershell
+.\gradlew.bat clean build
+```
+
+Output JAR: `build/libs/oxidation-lens-1.0.0.jar`.
+
+## Лицензия / License
+
+[MIT](LICENSE). Developed by LTS_Server.

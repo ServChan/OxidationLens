@@ -79,13 +79,7 @@ test {
     useJUnitPlatform()
 }
 
-tasks.withType(Jar).configureEach {
-    preserveFileTimestamps = false
-    reproducibleFileOrder = true
-}
-
 jar {
-    archiveFileName = "${archives_base_name}-${modVersion}-mc${minecraft_version}-fabric.jar"
     from("LICENSE") {
         rename { "${it}_${licenseArchiveName}" }
     }
