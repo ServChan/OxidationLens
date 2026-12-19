@@ -12,6 +12,22 @@ Hold a key to see the oxidation stage of copper and other weathering blocks, whe
 
 **Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
 
+<!-- lts-field-kit-art:start -->
+
+## Как это работает
+
+Иллюстрации принципа работы, не скриншоты игры.
+
+![Ряд из четырёх медных блоков от свежего до окисленного.](docs/media/lts-field-kit/01.png)
+
+*Наведите прицел на медный блок и зажмите клавишу мода. На шкале четыре стадии.*
+
+![Более свежая медь отмечена внутри области проверки.](docs/media/lts-field-kit/02.png)
+
+*Менее окисленный блок меди мешает соседнему окисляться. Проверьте медь в радиусе четырёх блоков.*
+
+<!-- lts-field-kit-art:end -->
+
 ## Русский
 
 ### Что это
